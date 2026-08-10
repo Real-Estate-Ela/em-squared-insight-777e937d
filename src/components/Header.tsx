@@ -64,7 +64,6 @@ export function Header() {
   const navLinks = [
     { href: "#analiz", label: "ANALİZ", to: "/" as const, hash: "analiz" },
     { href: "#veri", label: "VERİ", to: "/" as const, hash: "veri" },
-    { href: "#bolge", label: "BÖLGE", to: "/" as const, hash: "bolge" },
     { href: "#paketler", label: "PAKETLER", to: "/paketler" as const, hash: undefined },
     { href: "#iletisim", label: "İLETİŞİM", to: "/iletisim" as const, hash: undefined },
   ];

@@ -9,14 +9,6 @@ import {
   type Entitlements,
   type Analysis,
 } from "@/lib/billing/billing";
-import { useUserCity } from "@/hooks/useUserCity";
-import {
-  fetchRegionData,
-  formatPrice,
-  formatChange,
-  formatPeriod,
-  type RegionCard,
-} from "@/lib/analysis/regions";
 
 export const Route = createFileRoute("/panel")({
   head: () => ({
@@ -74,15 +66,6 @@ function PanelContent() {
   const [loading, setLoading] = useState(true);
   const [quotaError, setQuotaError] = useState<"analysis" | "report" | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
-  const userCity = useUserCity();
-  const [regions, setRegions] = useState<RegionCard[]>([]);
-  const [locationDismissed, setLocationDismissed] = useState(false);
-
-  useEffect(() => {
-    fetchRegionData()
-      .then(({ cards }) => setRegions(cards.slice(0, 4)))
-      .catch(() => {});
-  }, []);
 
   const refreshEntitlements = useCallback(() => {
     const db = getSupabaseBrowserClient();
@@ -162,9 +145,6 @@ function PanelContent() {
     }
   };
 
-  const locationAvailable = typeof navigator !== "undefined" && !!navigator.geolocation;
-  const showLocationPrompt = !userCity && !locationDismissed && locationAvailable;
-
   return (
     <div>
       <style>{`
@@ -176,19 +156,15 @@ function PanelContent() {
         .em-panel-link:hover { color: #1B4DFF !important; }
         .em-panel-action { transition: background 160ms linear, transform 120ms linear; }
         .em-panel-action:hover { background: #0036E0; transform: translateY(-1px); }
-        .em-loc-card { transition: border-color 200ms linear; }
-        .em-loc-card:hover { border-color: rgba(27,77,255,.4); }
         @media (max-width: 900px) {
           .em-panel-grid { grid-template-columns: 1fr 70px 60px 90px 70px !important; font-size: 10px !important; }
           .em-panel-stats { grid-template-columns: repeat(2, 1fr) !important; }
-          .em-panel-region { grid-template-columns: repeat(2, 1fr) !important; }
         }
         @media (max-width: 600px) {
           .em-panel-grid { grid-template-columns: 1fr 60px 50px !important; }
           .em-panel-grid > :nth-child(4),
           .em-panel-grid > :nth-child(5) { display: none; }
           .em-panel-stats { grid-template-columns: 1fr !important; }
-          .em-panel-region { grid-template-columns: 1fr !important; }
         }
       `}</style>
 
@@ -211,17 +187,8 @@ function PanelContent() {
               animation: "em-rise-in .8s both",
             }}
           >
-            {userCity ? (
-              <>
-                {userCity}&apos;dan merhaba, {greeting}
-                <span style={{ color: "#1B4DFF" }}>.</span>
-              </>
-            ) : (
-              <>
-                Merhaba, {greeting}
-                <span style={{ color: "#1B4DFF" }}>.</span>
-              </>
-            )}
+            Merhaba, {greeting}
+            <span style={{ color: "#1B4DFF" }}>.</span>
           </h1>
           <div
             style={{
@@ -264,93 +231,6 @@ function PanelContent() {
           </div>
         </div>
       </section>
-
-      {/* ═══ LOCATION PROMPT ═══ */}
-      {showLocationPrompt && (
-        <section
-          data-bg="light"
-          style={{
-            background: "#FFFFFF",
-            padding: "0 clamp(16px, 4vw, 44px)",
-          }}
-        >
-          <div style={{ maxWidth: 1560, margin: "0 auto" }}>
-            <div
-              style={{
-                border: "1px solid rgba(27,77,255,.25)",
-                background: "rgba(27,77,255,.03)",
-                padding: "clamp(18px, 2.5vw, 28px) clamp(20px, 3vw, 32px)",
-                display: "flex",
-                alignItems: "center",
-                gap: 20,
-                flexWrap: "wrap",
-              }}
-            >
-              <div style={{ flex: 1, minWidth: 240 }}>
-                <div
-                  style={{
-                    font: "700 14px 'Space Grotesk', sans-serif",
-                    letterSpacing: "-0.02em",
-                    marginBottom: 4,
-                  }}
-                >
-                  Konum bilgini paylaş
-                </div>
-                <p
-                  style={{
-                    margin: 0,
-                    font: "400 11px 'Space Mono', monospace",
-                    lineHeight: 1.75,
-                    color: "rgba(14,17,22,.55)",
-                  }}
-                >
-                  Şehrine özel m² medyanı, kira getirisi ve bölge verilerini panelinde gör.
-                </p>
-              </div>
-              <div style={{ display: "flex", gap: 8 }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.geolocation.getCurrentPosition(
-                      () => {},
-                      () => setLocationDismissed(true),
-                      { timeout: 8000 },
-                    );
-                  }}
-                  className="em-panel-action"
-                  style={{
-                    background: "#1B4DFF",
-                    color: "#fff",
-                    border: "1px solid #1B4DFF",
-                    padding: "10px 20px",
-                    font: "700 10px 'Space Mono', monospace",
-                    letterSpacing: ".14em",
-                    cursor: "pointer",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  KONUMU PAYLAŞ
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLocationDismissed(true)}
-                  style={{
-                    background: "transparent",
-                    color: "rgba(14,17,22,.45)",
-                    border: "1px solid rgba(14,17,22,.14)",
-                    padding: "10px 16px",
-                    font: "400 10px 'Space Mono', monospace",
-                    letterSpacing: ".14em",
-                    cursor: "pointer",
-                  }}
-                >
-                  SONRA
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ═══ STATS + CONTENT ═══ */}
       <section
@@ -538,161 +418,6 @@ function PanelContent() {
                   </Link>
                 </div>
               </div>
-
-              {/* ═══ REGION DATA ═══ */}
-              {regions.length > 0 && (
-                <div
-                  style={{
-                    marginBottom: "clamp(30px, 4vw, 50px)",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      marginBottom: "clamp(14px, 2vw, 22px)",
-                    }}
-                  >
-                    <div>
-                      <h2
-                        style={{
-                          margin: 0,
-                          font: "700 clamp(18px, 2vw, 28px) 'Space Grotesk', sans-serif",
-                          letterSpacing: "-0.04em",
-                        }}
-                      >
-                        {userCity ? `${userCity} bölge verileri` : "Bölge verileri"}
-                      </h2>
-                      <p
-                        style={{
-                          margin: "4px 0 0",
-                          font: "400 11px 'Space Mono', monospace",
-                          color: "rgba(14,17,22,.45)",
-                          letterSpacing: ".1em",
-                        }}
-                      >
-                        MEDYAN M² SATIŞ FİYATI · KİRA GETİRİSİ
-                      </p>
-                    </div>
-                    {userCity && (
-                      <span
-                        style={{
-                          font: "400 10px 'Space Mono', monospace",
-                          letterSpacing: ".14em",
-                          color: "#00875A",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 6,
-                        }}
-                      >
-                        <span
-                          style={{
-                            width: 6,
-                            height: 6,
-                            background: "#00875A",
-                          }}
-                        />
-                        KONUM AKTİF
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="em-panel-region"
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "repeat(4, 1fr)",
-                      gap: 1,
-                      background: "rgba(14,17,22,.14)",
-                      border: "1px solid rgba(14,17,22,.14)",
-                    }}
-                  >
-                    {regions.slice(0, 4).map((r) => (
-                      <div
-                        key={r.code}
-                        className="em-loc-card"
-                        style={{
-                          ...cardBase,
-                          background: "#fff",
-                          gap: 12,
-                        }}
-                      >
-                        <span style={labelMono}>{r.name.toLocaleUpperCase("tr-TR")}</span>
-                        <div
-                          style={{
-                            font: "700 clamp(22px, 2.5vw, 34px) 'Space Grotesk', sans-serif",
-                            letterSpacing: "-0.05em",
-                            lineHeight: 1,
-                          }}
-                        >
-                          {r.hasUnitPrice && r.medianM2 !== null
-                            ? formatPrice(r.medianM2)
-                            : r.kfeIndex !== null
-                              ? new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 }).format(r.kfeIndex)
-                              : "—"}
-                        </div>
-                        <div
-                          style={{
-                            font: "400 11px 'Space Mono', monospace",
-                            color: "rgba(14,17,22,.45)",
-                          }}
-                        >
-                          {r.hasUnitPrice ? "m² satış fiyatı" : "Fiyat endeksi"}
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            borderTop: "1px solid rgba(14,17,22,.08)",
-                            paddingTop: 12,
-                          }}
-                        >
-                          <div>
-                            <div
-                              style={{
-                                font: "400 9px 'Space Mono', monospace",
-                                letterSpacing: ".14em",
-                                color: "rgba(14,17,22,.4)",
-                                marginBottom: 4,
-                              }}
-                            >
-                              12A DEĞİŞİM
-                            </div>
-                            <div
-                              style={{
-                                font: "500 14px 'Space Grotesk', sans-serif",
-                                color: r.kfeYoyPct !== null && r.kfeYoyPct >= 0 ? "#00875A" : "#E23D28",
-                              }}
-                            >
-                              {r.kfeYoyPct !== null ? formatChange(r.kfeYoyPct) : "—"}
-                            </div>
-                          </div>
-                          <div style={{ textAlign: "right" }}>
-                            <div
-                              style={{
-                                font: "400 9px 'Space Mono', monospace",
-                                letterSpacing: ".14em",
-                                color: "rgba(14,17,22,.4)",
-                                marginBottom: 4,
-                              }}
-                            >
-                              DÖNEM
-                            </div>
-                            <div
-                              style={{
-                                font: "500 14px 'Space Grotesk', sans-serif",
-                                color: "#1B4DFF",
-                              }}
-                            >
-                              {r.period ? formatPeriod(r.period, "tr") : "—"}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
 
               {/* ═══ RECENT ANALYSES ═══ */}
               <div
