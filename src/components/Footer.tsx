@@ -52,10 +52,10 @@ export function Footer() {
       `}</style>
       <div style={{ maxWidth: 1560, width: "100%", margin: "0 auto" }}>
         <div
-          className="em-col-1"
+          className="em-footer-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "1.6fr 1fr 1fr 1fr 1fr",
+            gridTemplateColumns: "1.6fr 1fr 1fr 1fr",
             gap: "clamp(26px, 4vw, 56px)",
             paddingBottom: "clamp(36px, 5vw, 68px)",
             borderBottom: "1px solid rgba(255,255,255,.14)",
@@ -191,23 +191,6 @@ export function Footer() {
             </Link>
             <Link to="/paketler" className="em-footer-link" style={linkStyle}>
               Paketler
-            </Link>
-          </div>
-
-          {/* BÖLGE column */}
-          <div style={columnStyle}>
-            <span style={headingStyle}>BÖLGE</span>
-            <Link to="/" hash="bolge" className="em-footer-link" style={linkStyle}>
-              İstanbul m² fiyatları
-            </Link>
-            <Link to="/" hash="bolge" className="em-footer-link" style={linkStyle}>
-              Ankara m² fiyatları
-            </Link>
-            <Link to="/" hash="bolge" className="em-footer-link" style={linkStyle}>
-              İzmir m² fiyatları
-            </Link>
-            <Link to="/" hash="bolge" className="em-footer-link" style={linkStyle}>
-              Arsa emsal analizi
             </Link>
           </div>
 

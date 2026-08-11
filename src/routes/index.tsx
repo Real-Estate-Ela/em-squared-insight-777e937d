@@ -459,6 +459,7 @@ function Home() {
           }}
         >
           <h1
+            className="em-hero-title"
             style={{
               margin: 0,
               font: "700 clamp(32px, 6.2vw, 118px) 'Space Grotesk', sans-serif",
@@ -473,7 +474,7 @@ function Home() {
                   "em-line-in 1.15s .15s cubic-bezier(.2,.8,.2,1) both",
               }}
             >
-              BİR İLAN. BİR BÖLGE.
+              İLANI DEĞİL.
             </span>
             <span
               style={{
@@ -483,7 +484,7 @@ function Home() {
                   "em-line-in 1.15s .38s cubic-bezier(.2,.8,.2,1) both",
               }}
             >
-              BİR KARŞILAŞTIRMA
+              DEĞERİ OKU
               <span style={{ color: "#E23D28" }}>.</span>
             </span>
           </h1>
@@ -685,6 +686,7 @@ function Home() {
           labelColor="rgba(255,255,255,.75)"
         >
           <h2
+            className="em-section-title"
             style={{
               margin: "0 0 clamp(24px, 3vw, 44px)",
               font: "700 clamp(34px, 7.4vw, 124px) 'Space Grotesk', sans-serif",
@@ -1276,7 +1278,7 @@ function Home() {
         </div>
       </section>
 
-      {/* ═══ BÖLGE ═══ */}
+      {/* ═══ ARAÇLAR ═══ */}
       <section
         id="araclar"
         data-bg="light"
@@ -1306,8 +1308,8 @@ function Home() {
               maxWidth: "18ch",
             }}
           >
-            Bir ilan, iki ilan, bütün{" "}
-            <span style={{ color: "#1B4DFF" }}>portföy.</span>
+            Tek ilandan, tüm{" "}
+            <span style={{ color: "#1B4DFF" }}>portföye.</span>
           </h2>
           <div
             className="em-col-1"

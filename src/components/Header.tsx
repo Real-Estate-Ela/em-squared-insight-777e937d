@@ -287,10 +287,10 @@ export function Header() {
             animation: "em-fade-in 200ms both",
           }}
         >
-          {["Analiz", "Veri", "Bölge", "Paketler", "İletişim"].map(
+          {["Analiz", "Veri", "Paketler", "İletişim"].map(
             (label, i) => {
-              const tos = ["/", "/", "/", "/paketler", "/iletisim"] as const;
-              const hashes = ["analiz", "veri", "bolge", undefined, undefined];
+              const tos = ["/", "/", "/paketler", "/iletisim"] as const;
+              const hashes = ["analiz", "veri", undefined, undefined];
               return (
                 <Link
                   key={label}
@@ -298,7 +298,7 @@ export function Header() {
                   hash={hashes[i]}
                   onClick={() => setOpen(false)}
                   style={{
-                    color: i === 4 ? "#1B4DFF" : "#fff",
+                    color: i === 3 ? "#1B4DFF" : "#fff",
                     font: "500 30px 'Space Grotesk', sans-serif",
                     letterSpacing: "-0.05em",
                     padding: "13px 0",
